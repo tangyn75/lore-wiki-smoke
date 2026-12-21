@@ -37,3 +37,11 @@ func (l *LRU) Set(key, val string) {
 		}
 	}
 }
+
+// Remove 显式删除指定键（管理操作场景：文档被硬删时同步失效缓存）。
+func (l *LRU) Remove(key string) {
+	if el, ok := l.items[key]; ok {
+		l.ll.Remove(el)
+		delete(l.items, key)
+	}
+}
